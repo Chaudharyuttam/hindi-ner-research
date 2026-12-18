@@ -116,7 +116,7 @@ Why Qwen3-1.7B: it has the most capacity under the limit, an unrestricted licenc
 
 That was the choice before any run. The table below then measured tokenizer cost and few-shot F1 on **validation** rows. Qwen3-1.7B scored higher than Qwen2.5-1.5B with the same tokenizer cost, so it was kept. Gemma 3 was compared from its model card only: it is gated and no licence had been accepted for this run, so it has no measured score.
 
-**Parameter count.** The model has 1,720,574,976 unique parameters, counted after loading. The Hub shows about 2.03 billion for the checkpoint because the file stores the input embedding and the output layer separately (151,936 x 2,048 = 311 million values), although the model ties them to one shared matrix. Counted once, the model is under the 2 billion limit. The measured context length (40,960) comes from the model configuration; its card states 32,768.
+**Parameter count.** The model card states 1.7B. The model has 1,720,574,976 unique parameters, counted after loading. The Hub shows about 2.03 billion for the checkpoint because the file stores the input embedding and the output layer separately (151,936 x 2,048 = 311 million values), although the model ties them to one shared matrix. Counted once, the model is under the 2 billion limit. The measured context length (40,960) comes from the model configuration; its card states 32,768.
 
 | Model | Licence | Gated | Parameters | Context | fp16 weights (GB) | Tokens/sentence | Tokens/word | Few-shot val F1 | s/sentence |
 |---|---|---|---|---|---|---|---|---|---|
@@ -230,6 +230,8 @@ The important finding is that 359 of the 867 test sentences (41%) also occur in 
 |---|---|---|
 | Method | LoRA, r=16, alpha=32, dropout 0.05, attention and MLP projections | Trains a small fraction of the weights |
 | Base weights | quantization: none | The fp16 base is about 3.2 GB and fits a T4. Set `4bit` for QLoRA on smaller cards |
+| Precision | fp16 | The T4 has no native bf16 support. LoRA weights stay in fp32 and gradients are scaled, so small updates are not lost |
+| Training rows | 10,000 | Best of 2,500, 5,000 and 10,000 on validation F1, within one free GPU session |
 | Loss | Answer tokens only | The prompt is constant and carries no signal |
 | Optimiser | AdamW, 2e-4, cosine, 5% warm-up, weight decay 0.01 | Common LoRA settings, not tuned |
 | Batch | 2 with accumulation 8, effective 16 | 4 with accumulation 4 ran out of memory on a T4 (section 21) |
@@ -245,6 +247,8 @@ Checkpoints are chosen by entity F1 on 300 validation sentences, disjoint from t
 | 10,000 | 1,000 | 0.7458 | 0.0638 |
 
 Selected size: **10,000** rows.
+
+The 10,000 rows used for training are the first 10,000 rows of the `train` split of the published dataset, in order. The rest of that split passed the same cleaning but was not used.
 
 ## 12. GPU and compute information
 
@@ -468,6 +472,22 @@ Larger training sets, a 7 to 9B teacher to relabel doubtful rows, and a sweep ov
 
 ## 25. Reproducibility instructions
 
+### Test scores from the published adapter
+
+No training is needed. On a Colab or Kaggle T4, this takes about 15 minutes:
+
+```bash
+git clone https://github.com/Chaudharyuttam/hindi-ner-research
+cd hindi-ner-research
+pip install -r requirements.txt
+pip uninstall -y torchao               # only if an old version is preinstalled
+python -m scripts.reproduce_from_hub
+```
+
+It downloads the base model, the adapter and the test split, generates with the reported settings, scores with `src/evaluation/scorer.py`, and prints the result beside the reported F1. Outputs go to `work/reproduced/`.
+
+### Everything from scratch
+
 Open `notebooks/00_run_everything.ipynb` in Colab or Kaggle with a T4, or run:
 
 ```bash
@@ -493,7 +513,7 @@ Data preparation runs before the baseline because the few-shot demonstrations co
 - Hu et al. (2021). LoRA: Low-Rank Adaptation of Large Language Models. https://arxiv.org/abs/2106.09685
 - Dettmers et al. (2023). QLoRA: Efficient Finetuning of Quantized LLMs. https://arxiv.org/abs/2305.14314
 - Libraries: PyTorch, Hugging Face transformers, peft, datasets, accelerate, bitsandbytes
-- AI assistance: Claude (Anthropic) drafted the code and this report's structure.
+- AI assistance: Claude (Anthropic), used as a coding agent, wrote the code, this report and the notes on individual mistakes. The author ran the experiments on Kaggle.
 
 ## 27. Resume link
 
