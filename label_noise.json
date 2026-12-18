@@ -1,0 +1,17 @@
+{
+  "rows_examined": 884445,
+  "rows_flagged": {
+    "invalid_bio": 2946,
+    "boundary_edge": 22069,
+    "missing_entity": 21131,
+    "partial_entity": 7107,
+    "false_positive": 38702,
+    "type_inconsistent": 7105
+  },
+  "rows_flagged_by_any": 85557,
+  "lexicon": {
+    "surfaces": 323261,
+    "strong": 1782,
+    "weak": 7120
+  }
+}

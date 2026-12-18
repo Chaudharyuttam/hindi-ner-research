@@ -1,0 +1,215 @@
+{
+  "run": "clean_n10000_s42",
+  "sentences": 867,
+  "metrics": {
+    "PER": {
+      "precision": 0.8111,
+      "recall": 0.8316,
+      "f1": 0.8213,
+      "tp": 657,
+      "fp": 153,
+      "fn": 133
+    },
+    "ORG": {
+      "precision": 0.6806,
+      "recall": 0.7752,
+      "f1": 0.7248,
+      "tp": 407,
+      "fp": 191,
+      "fn": 118
+    },
+    "LOC": {
+      "precision": 0.7561,
+      "recall": 0.8127,
+      "f1": 0.7834,
+      "tp": 499,
+      "fp": 161,
+      "fn": 115
+    },
+    "overall": {
+      "precision": 0.7558,
+      "recall": 0.8103,
+      "f1": 0.7821,
+      "tp": 1563,
+      "fp": 505,
+      "fn": 366
+    }
+  },
+  "strict_metrics": {
+    "PER": {
+      "precision": 0.8111,
+      "recall": 0.8316,
+      "f1": 0.8213,
+      "tp": 657,
+      "fp": 153,
+      "fn": 133
+    },
+    "ORG": {
+      "precision": 0.6806,
+      "recall": 0.7752,
+      "f1": 0.7248,
+      "tp": 407,
+      "fp": 191,
+      "fn": 118
+    },
+    "LOC": {
+      "precision": 0.7561,
+      "recall": 0.8127,
+      "f1": 0.7834,
+      "tp": 499,
+      "fp": 161,
+      "fn": 115
+    },
+    "overall": {
+      "precision": 0.7558,
+      "recall": 0.8103,
+      "f1": 0.7821,
+      "tp": 1563,
+      "fp": 505,
+      "fn": 366
+    }
+  },
+  "json_validity": {
+    "invalid_outputs": 2,
+    "invalid_pct": 0.23,
+    "problems": {
+      "invalid_json_syntax": 2
+    }
+  },
+  "predicted_entities": 2068,
+  "entities_not_verbatim_in_sentence_pct": 0.0,
+  "all_runs": {
+    "finetuned": {
+      "run": "clean_n10000_s42",
+      "metrics": {
+        "PER": {
+          "precision": 0.8111,
+          "recall": 0.8316,
+          "f1": 0.8213,
+          "tp": 657,
+          "fp": 153,
+          "fn": 133
+        },
+        "ORG": {
+          "precision": 0.6806,
+          "recall": 0.7752,
+          "f1": 0.7248,
+          "tp": 407,
+          "fp": 191,
+          "fn": 118
+        },
+        "LOC": {
+          "precision": 0.7561,
+          "recall": 0.8127,
+          "f1": 0.7834,
+          "tp": 499,
+          "fp": 161,
+          "fn": 115
+        },
+        "overall": {
+          "precision": 0.7558,
+          "recall": 0.8103,
+          "f1": 0.7821,
+          "tp": 1563,
+          "fp": 505,
+          "fn": 366
+        }
+      },
+      "json_validity": {
+        "invalid_outputs": 2,
+        "invalid_pct": 0.23,
+        "problems": {
+          "invalid_json_syntax": 2
+        }
+      }
+    },
+    "finetuned_seed2": {
+      "run": "clean_n10000_s43",
+      "metrics": {
+        "PER": {
+          "precision": 0.8161,
+          "recall": 0.8316,
+          "f1": 0.8238,
+          "tp": 657,
+          "fp": 148,
+          "fn": 133
+        },
+        "ORG": {
+          "precision": 0.6811,
+          "recall": 0.7486,
+          "f1": 0.7132,
+          "tp": 393,
+          "fp": 184,
+          "fn": 132
+        },
+        "LOC": {
+          "precision": 0.7671,
+          "recall": 0.8046,
+          "f1": 0.7854,
+          "tp": 494,
+          "fp": 150,
+          "fn": 120
+        },
+        "overall": {
+          "precision": 0.7621,
+          "recall": 0.8004,
+          "f1": 0.7808,
+          "tp": 1544,
+          "fp": 482,
+          "fn": 385
+        }
+      },
+      "json_validity": {
+        "invalid_outputs": 2,
+        "invalid_pct": 0.23,
+        "problems": {
+          "invalid_json_syntax": 2
+        }
+      }
+    },
+    "unfiltered": {
+      "run": "raw_n10000_s42",
+      "metrics": {
+        "PER": {
+          "precision": 0.8289,
+          "recall": 0.8278,
+          "f1": 0.8284,
+          "tp": 654,
+          "fp": 135,
+          "fn": 136
+        },
+        "ORG": {
+          "precision": 0.6611,
+          "recall": 0.7581,
+          "f1": 0.7063,
+          "tp": 398,
+          "fp": 204,
+          "fn": 127
+        },
+        "LOC": {
+          "precision": 0.7836,
+          "recall": 0.8078,
+          "f1": 0.7955,
+          "tp": 496,
+          "fp": 137,
+          "fn": 118
+        },
+        "overall": {
+          "precision": 0.7648,
+          "recall": 0.8025,
+          "f1": 0.7832,
+          "tp": 1548,
+          "fp": 476,
+          "fn": 381
+        }
+      },
+      "json_validity": {
+        "invalid_outputs": 3,
+        "invalid_pct": 0.35,
+        "problems": {
+          "invalid_json_syntax": 3
+        }
+      }
+    }
+  }
+}

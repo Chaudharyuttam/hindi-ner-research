@@ -1,0 +1,50 @@
+{
+  "measured_on": "500 validation sentences; few-shot probe on 100",
+  "selected": "Qwen/Qwen3-1.7B",
+  "candidates": [
+    {
+      "model": "Qwen/Qwen3-1.7B",
+      "licence": "apache-2.0",
+      "gated": false,
+      "parameters": 1720574976,
+      "context_length": 40960,
+      "vocab": 151936,
+      "weights_gb_fp16": 3.78,
+      "tokens_per_sentence": 108.45,
+      "tokens_per_word": 4.51,
+      "max_tokens": 462,
+      "probe_validation_f1": 0.5084,
+      "probe_invalid_json_pct": 10.0,
+      "probe_seconds_per_sentence": 0.821
+    },
+    {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "licence": "apache-2.0",
+      "gated": false,
+      "parameters": 1543714304,
+      "context_length": 32768,
+      "vocab": 151936,
+      "weights_gb_fp16": 2.88,
+      "tokens_per_sentence": 108.45,
+      "tokens_per_word": 4.51,
+      "max_tokens": 462,
+      "probe_validation_f1": 0.4,
+      "probe_invalid_json_pct": 12.0,
+      "probe_seconds_per_sentence": 0.76
+    },
+    {
+      "model": "google/gemma-3-1b-it",
+      "error": "You are trying to access a gated repo."
+    }
+  ],
+  "hardware": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "native_bf16": false,
+    "visible_gpus": 1
+  }
+}

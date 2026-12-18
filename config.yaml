@@ -1,0 +1,57 @@
+# Single source of truth for every stage. Each run saves a resolved copy of this file.
+# (One file rather than three, so the baseline and fine-tuned runs cannot drift apart.)
+seed: 42
+
+dataset:
+  repo: ai4bharat/naamapadam
+  language: hi
+  filename: data/hi_IndicNER_v1.0.zip
+  revision: main            # the resolved commit SHA is written to results/dataset_card_check.json
+  expected_rows: {train: 985787, validation: 13460, test: 867}   # from the assessment brief
+  card_rows: {train: 985787, validation: 13460, test: 437}       # from the dataset card
+
+cleaning:                   # fixed a priori; never tuned on test
+  min_tokens: 3
+  max_tokens: 60
+  lexicon_max_ngram: 3
+  lexicon_min_count: 50     # a surface form needs this much evidence before it can flag a row
+  strong_label_rate: 0.90   # labelled this often => an unlabelled occurrence is suspicious
+  weak_label_rate: 0.05     # labelled this rarely => a labelled occurrence is suspicious
+  type_majority: 0.95       # one type this dominant => another type is suspicious
+  pool_size: 20000          # rows written per arm; smaller training sizes are nested prefixes
+  val_loss_size: 500        # validation rows for eval loss
+  val_select_size: 300      # disjoint validation rows for checkpoint selection by F1
+
+model:
+  name: Qwen/Qwen3-1.7B
+  quantization: none        # none = LoRA on half-precision weights; 4bit = QLoRA (NF4)
+  candidates:
+    - Qwen/Qwen3-1.7B
+    - Qwen/Qwen2.5-1.5B-Instruct
+    - google/gemma-3-1b-it  # gated: accept the licence on its model page first
+  probe_size: 100           # validation sentences for the few-shot comparison of candidates
+
+baseline:
+  shots: [0, 3]
+
+generation:
+  batch_size: 16
+  max_new_tokens: 384
+
+training:
+  sizes: [2500, 5000, 10000]
+  second_seed: 43
+  lora: {r: 16, alpha: 32, dropout: 0.05, target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]}
+  epochs: 2
+  learning_rate: 2.0e-4
+  warmup_fraction: 0.05
+  weight_decay: 0.01
+  max_length: 768
+  batch_size: 2
+  gradient_accumulation: 8
+  gradient_checkpointing: false
+  checkpoints: 5            # evaluations/checkpoints per run
+  logging_steps: 10
+
+evaluation:
+  bootstrap_resamples: 10000

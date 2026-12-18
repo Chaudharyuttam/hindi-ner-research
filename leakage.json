@@ -1,0 +1,75 @@
+{
+  "exact": {
+    "within": {
+      "train": {
+        "rows": 985787,
+        "unique": 963174,
+        "redundant_rows": 22613
+      },
+      "validation": {
+        "rows": 13460,
+        "unique": 13455,
+        "redundant_rows": 5
+      },
+      "test": {
+        "rows": 864,
+        "unique": 863,
+        "redundant_rows": 1
+      }
+    },
+    "cross": {
+      "train|validation": {
+        "shared_sentences": 559,
+        "train_rows": 690,
+        "validation_rows": 559
+      },
+      "train|test": {
+        "shared_sentences": 16,
+        "train_rows": 20,
+        "test_rows": 16
+      },
+      "validation|test": {
+        "shared_sentences": 357,
+        "validation_rows": 357,
+        "test_rows": 357
+      }
+    }
+  },
+  "normalized": {
+    "within": {
+      "train": {
+        "rows": 985787,
+        "unique": 927959,
+        "redundant_rows": 57828
+      },
+      "validation": {
+        "rows": 13460,
+        "unique": 13448,
+        "redundant_rows": 12
+      },
+      "test": {
+        "rows": 864,
+        "unique": 863,
+        "redundant_rows": 1
+      }
+    },
+    "cross": {
+      "train|validation": {
+        "shared_sentences": 1532,
+        "train_rows": 1842,
+        "validation_rows": 1534
+      },
+      "train|test": {
+        "shared_sentences": 39,
+        "train_rows": 46,
+        "test_rows": 40
+      },
+      "validation|test": {
+        "shared_sentences": 359,
+        "validation_rows": 359,
+        "test_rows": 359
+      }
+    }
+  },
+  "validation_rows_after_removing_test_overlap_and_repeats": 13089
+}

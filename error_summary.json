@@ -1,0 +1,186 @@
+{
+  "total_mistakes": 647,
+  "categories": {
+    "json_generation": {
+      "count": 38,
+      "meaning": "Output breaks the format and nothing usable was recovered.",
+      "improvement": "Constrained decoding against the JSON schema.",
+      "examples": [
+        {
+          "id": "test-226",
+          "gold": "पर्थ स्कॉर्चर्स [ORG]",
+          "predicted": "",
+          "sentence": "पर्थ स्कॉर्चर्स टीम : मिचेल मार्श ( कप्तान ) , जेसन रॉय , कैमरून बैनक्रॉफ्ट , एश्टन एगर , लियाम लिविंगस्टोन , कैमरून ग्रीन , आरोन हार्डी , जोश इंग्लिस , फवाद अहमद , कैमरन गैनन , जेसन बेहरेनडोर्फ , मैट केली , जोएल पेरिस , कर्टिस पैटरसन , एंड्रयू टाई , सैम व्हिटमैन , झाए रिचर्डसन , एश्टन टर्नर ।"
+        },
+        {
+          "id": "test-226",
+          "gold": "मिचेल मार्श [PER]",
+          "predicted": "",
+          "sentence": "पर्थ स्कॉर्चर्स टीम : मिचेल मार्श ( कप्तान ) , जेसन रॉय , कैमरून बैनक्रॉफ्ट , एश्टन एगर , लियाम लिविंगस्टोन , कैमरून ग्रीन , आरोन हार्डी , जोश इंग्लिस , फवाद अहमद , कैमरन गैनन , जेसन बेहरेनडोर्फ , मैट केली , जोएल पेरिस , कर्टिस पैटरसन , एंड्रयू टाई , सैम व्हिटमैन , झाए रिचर्डसन , एश्टन टर्नर ।"
+        },
+        {
+          "id": "test-226",
+          "gold": "जेसन रॉय [PER]",
+          "predicted": "",
+          "sentence": "पर्थ स्कॉर्चर्स टीम : मिचेल मार्श ( कप्तान ) , जेसन रॉय , कैमरून बैनक्रॉफ्ट , एश्टन एगर , लियाम लिविंगस्टोन , कैमरून ग्रीन , आरोन हार्डी , जोश इंग्लिस , फवाद अहमद , कैमरन गैनन , जेसन बेहरेनडोर्फ , मैट केली , जोएल पेरिस , कर्टिस पैटरसन , एंड्रयू टाई , सैम व्हिटमैन , झाए रिचर्डसन , एश्टन टर्नर ।"
+        }
+      ]
+    },
+    "ambiguous_name": {
+      "count": 7,
+      "meaning": "Right span, wrong type, and the name itself takes several types in the training data.",
+      "improvement": "Add context-contrasting examples of the same name; adjudicate labels of such names.",
+      "examples": [
+        {
+          "id": "test-5",
+          "gold": "आसियान [LOC]",
+          "predicted": "आसियान [ORG]",
+          "sentence": "सरकार ने नवम्बर , 2007 में सिंगापुर में आसियान - भारत और पूर्व एशिया शिखर सम्मेलनों में भाग लेकर अपनी"
+        },
+        {
+          "id": "test-162",
+          "gold": "आसियान [LOC]",
+          "predicted": "आसियान [ORG]",
+          "sentence": "चीन के बाद आसियान भारत का दूसरा सबसे बड़ा व्यापारिक साझेदार है ।"
+        },
+        {
+          "id": "test-260",
+          "gold": "शिवसेना [ORG]",
+          "predicted": "शिवसेना [PER]",
+          "sentence": "इससे पहले महाराष्ट्र में उद्धव ठाकरे के नेतृत्व में शिवसेना ने कांग्रेस और नेशनलिस्ट कांग्रेस पार्टी ( एनसीपी ) के साथ मिलकर सूबे में सरकार बनाई है ."
+        }
+      ]
+    },
+    "type_confusion": {
+      "count": 38,
+      "meaning": "Right span, wrong type.",
+      "improvement": "Up-weight the confused type, or re-check its silver labels.",
+      "examples": [
+        {
+          "id": "test-17",
+          "gold": "पंजाब राज्य [ORG]",
+          "predicted": "पंजाब राज्य [LOC]",
+          "sentence": "646 बचन सिंह बनाम पंजाब राज्य , ( 1982 ) 3 एससीसी 24 , पैरा 23पर ।"
+        },
+        {
+          "id": "test-22",
+          "gold": "सिंदरी [ORG]",
+          "predicted": "सिंदरी [LOC]",
+          "sentence": "सिफारिशों के अनुसार एफसीआईएल की सिंदरी , तलचर और रामागुण्डम इकाइयों को पीएसयू के परिसंघ द्वारा नामांकन आधार द्वारा पुनरूद्धार किया जाना है ।"
+        },
+        {
+          "id": "test-48",
+          "gold": "मालगो [LOC]",
+          "predicted": "मालगो [ORG]",
+          "sentence": "मालगो की मुखिया सुगी देवी बताती हैं कि कभी यह बात सामने नहीं लाई गई कि सोनी कुमारी को दिल्ली ले जाया गया है ."
+        }
+      ]
+    },
+    "spelling_variant": {
+      "count": 0,
+      "meaning": "The model re-spelled the entity (nukta, vowel sign, transliteration) instead of copying it.",
+      "improvement": "Constrain entity text to substrings of the input, or snap to the closest substring.",
+      "examples": []
+    },
+    "multiword_boundary": {
+      "count": 63,
+      "meaning": "Overlapping span, and the gold entity has three or more words.",
+      "improvement": "Add long organisation names; filter partial annotations harder.",
+      "examples": [
+        {
+          "id": "test-19",
+          "gold": "अखिल भारतीय कांग्रेस [ORG]",
+          "predicted": "कांग्रेस [ORG]",
+          "sentence": "राज्यपाल से बैठक के बाद कुमारस्वामी ने कहा , \" चर्चा के बाद अखिल भारतीय कांग्रेस पार्टी के नेताओं ने हमारी पार्टी के अध्यक्ष को समर्थन देने का पत्र दिया . . . अपनी पार्टी की तरफ से कांग्रेस नेताओं के साथ हमने राज्यपाल से कांग्रेस के समर्थन से सरकार बनाने का अवसर देने का अनुरोध किया । दो निर्दलीय विधायकों का भी हमें समर्थन है ।"
+        },
+        {
+          "id": "test-53",
+          "gold": "प्रियंका वाड्रा गांधी [PER]",
+          "predicted": "प्रियंका वाड्रा [PER]",
+          "sentence": "गांधी के साथ उनकी बहन और पूर्वी उत्तर प्रदेश की पार्टी प्रभारी प्रियंका वाड्रा गांधी मौजूद थीं ."
+        },
+        {
+          "id": "test-80",
+          "gold": "गृह ( पुलिस ) विभाग अनुभाग - 16 [ORG]",
+          "predicted": "एडीजी सुरक्षा द्वारा गृह ( पुलिस ) विभाग अनुभाग [ORG]",
+          "sentence": "इस बारे में एडीजी सुरक्षा द्वारा गृह ( पुलिस ) विभाग अनुभाग - 16 के संयुक्त सचिव सुनील कुमार की ओर से आदेश जारी किया गया है ।"
+        }
+      ]
+    },
+    "boundary": {
+      "count": 116,
+      "meaning": "Overlapping span for a short entity.",
+      "improvement": "Filter silver rows with boundary faults harder.",
+      "examples": [
+        {
+          "id": "test-14",
+          "gold": "पंजाब सरकार [ORG]",
+          "predicted": "पंजाब [LOC]",
+          "sentence": "सुल्ताना ने कहा कि पंजाब सरकार को बड़ी सड़क परियोजनाओं का निर्माण कार्य आगे बढ़ाने के लिए केंद्रीय पर्यावरण मंत्री एवं वन मंत्रालय की अनुमति मिल चुकी है ।"
+        },
+        {
+          "id": "test-14",
+          "gold": "केंद्रीय पर्यावरण [ORG]",
+          "predicted": "केंद्रीय पर्यावरण मंत्री एवं वन मंत्रालय [ORG]",
+          "sentence": "सुल्ताना ने कहा कि पंजाब सरकार को बड़ी सड़क परियोजनाओं का निर्माण कार्य आगे बढ़ाने के लिए केंद्रीय पर्यावरण मंत्री एवं वन मंत्रालय की अनुमति मिल चुकी है ।"
+        },
+        {
+          "id": "test-18",
+          "gold": "कोट लखपत [LOC]",
+          "predicted": "कोट लखपत जेल [LOC]",
+          "sentence": "इस दौरान हाफिज सईद को कोट लखपत जेल से कड़ी सुरक्षा के बीच कोर्ट लाया गया ."
+        }
+      ]
+    },
+    "missed_entity": {
+      "count": 104,
+      "meaning": "Gold entity with no related prediction.",
+      "improvement": "Reduce unlabelled entities in training rows.",
+      "examples": [
+        {
+          "id": "test-10",
+          "gold": "राष्ट्रीय स्वच्छ विद्यालय [ORG]",
+          "predicted": "",
+          "sentence": "चार राज्यों ( पुड्डुचेरी , तमिलनाडु , गुजरात और आंध्र प्रदेश ) तथा नौ जिलों ( पुड्डुचेरी , श्रीकाकुलम , चंडीगढ़ , हिसार , कराईकल , लातूर , नेल्लोर , दक्षिण गोवा , वड़ोदरा ) को राष्ट्रीय स्वच्छ विद्यालय पुरस्कार से अधिक संख्या में पुरस्कृत स्कूलों के लिए मान्यता प्रमाण पत्र दिए जाएंगे ।"
+        },
+        {
+          "id": "test-14",
+          "gold": "वन मंत्रालय [ORG]",
+          "predicted": "",
+          "sentence": "सुल्ताना ने कहा कि पंजाब सरकार को बड़ी सड़क परियोजनाओं का निर्माण कार्य आगे बढ़ाने के लिए केंद्रीय पर्यावरण मंत्री एवं वन मंत्रालय की अनुमति मिल चुकी है ।"
+        },
+        {
+          "id": "test-16",
+          "gold": "श्री [PER]",
+          "predicted": "",
+          "sentence": "विश्व की सबसे बड़ी राष्ट्र निर्माण डिजिटल पहल स्मार्ट इंडिया हैकथन - 2017 बेहद सफल रही थी - श्री प्रकाश जावड़ेकर"
+        }
+      ]
+    },
+    "false_positive": {
+      "count": 281,
+      "meaning": "Prediction with no related gold entity.",
+      "improvement": "Add entity-free sentences and hard negatives.",
+      "examples": [
+        {
+          "id": "test-6",
+          "gold": "",
+          "predicted": "लुक ईस्ट पॉलिसी [ORG]",
+          "sentence": "लुक ईस्ट पॉलिसी"
+        },
+        {
+          "id": "test-11",
+          "gold": "",
+          "predicted": "राज्य मंत्रिमंडल [ORG]",
+          "sentence": "यह फैसला मुख्यमंत्री वीरभद्र सिंह की अध्यक्षता में कल यहां हुई राज्य मंत्रिमंडल की बैठक में लिया गया ।"
+        },
+        {
+          "id": "test-16",
+          "gold": "",
+          "predicted": "स्मार्ट इंडिया [ORG]",
+          "sentence": "विश्व की सबसे बड़ी राष्ट्र निर्माण डिजिटल पहल स्मार्ट इंडिया हैकथन - 2017 बेहद सफल रही थी - श्री प्रकाश जावड़ेकर"
+        }
+      ]
+    }
+  }
+}

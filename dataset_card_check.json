@@ -1,0 +1,55 @@
+{
+  "commit": "9d4f21ac57d11ed4f9ea64854fdc9f5618e61acc",
+  "raw_schema": {
+    "train": {
+      "words": "list[str]",
+      "ner": "list[str]"
+    },
+    "validation": {
+      "words": "list[str]",
+      "ner": "list[str]"
+    },
+    "test": {
+      "words": "list[str]",
+      "ner": "list[str]"
+    }
+  },
+  "row_counts": {
+    "train": {
+      "brief": 985787,
+      "card": 985787,
+      "actual": 985787,
+      "matches_brief": true,
+      "matches_card": true
+    },
+    "validation": {
+      "brief": 13460,
+      "card": 13460,
+      "actual": 13460,
+      "matches_brief": true,
+      "matches_card": true
+    },
+    "test": {
+      "brief": 867,
+      "card": 437,
+      "actual": 867,
+      "matches_brief": true,
+      "matches_card": false
+    }
+  },
+  "licence_lines": {
+    "README.md": [
+      "license:",
+      "<!-- <a rel=\"license\" float=\"left\" href=\"http://creativecommons.org/publicdomain/zero/1.0/\">",
+      "  <img src=\"https://licensebuttons.net/p/zero/1.0/88x31.png\" style=\"border-style: none;\" alt=\"CC0\" width=\"100\" />",
+      "**CC0 License Statement**",
+      "<a rel=\"license\" float=\"left\" href=\"https://creativecommons.org/about/cclicenses/\">",
+      "  <img src=\"https://licensebuttons.net/p/zero/1.0/88x31.png\" style=\"border-style: none;\" alt=\"CC0\" width=\"100\"/>",
+      "- We license the actual packaging of the mined data under the [Creative Commons CC0 license (“no rights reserved”)](http://creativecommons.org/publicdomain/zero/1.0)."
+    ],
+    "naamapadam.py": [
+      "_LICENSE = \"Creative Commons Attribution-NonCommercial 4.0 International Public License\"",
+      "            license=_LICENSE,"
+    ]
+  }
+}

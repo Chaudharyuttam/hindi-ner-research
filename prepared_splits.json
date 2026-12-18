@@ -1,0 +1,9 @@
+{
+  "train_clean": 20000,
+  "train_raw": 20000,
+  "train_clean_full": 798885,
+  "validation": 13089,
+  "val_loss": 500,
+  "val_select": 300,
+  "test": 867
+}

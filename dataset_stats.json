@@ -1,0 +1,157 @@
+{
+  "train": {
+    "rows": 985787,
+    "malformed": {},
+    "tokens_per_sentence": {
+      "mean": 22.35,
+      "median": 20.0,
+      "p95": 48.0,
+      "max": 100
+    },
+    "entities": 2190087,
+    "entities_by_type": {
+      "PER": 768300,
+      "ORG": 690196,
+      "LOC": 731591
+    },
+    "entity_share_by_type": {
+      "PER": 0.3508,
+      "ORG": 0.3151,
+      "LOC": 0.334
+    },
+    "entity_length_tokens": {
+      "1": 1195711,
+      "2": 650815,
+      "3": 190058,
+      "4": 68798,
+      "5": 38976,
+      "6+": 45729
+    },
+    "entities_per_sentence": {
+      "0": 94350,
+      "1": 353673,
+      "2": 238025,
+      "3": 131562,
+      "4": 72836,
+      "5": 37110,
+      "6+": 58231
+    },
+    "sentences_without_entities_pct": 9.57,
+    "tag_counts": {
+      "O": 18099478,
+      "B-PER": 767003,
+      "I-PER": 712403,
+      "B-ORG": 686388,
+      "I-ORG": 825713,
+      "B-LOC": 731183,
+      "I-LOC": 207240
+    },
+    "O_token_pct": 82.16,
+    "invalid_bio_rows": 3825,
+    "invalid_bio_tags": 5513
+  },
+  "validation": {
+    "rows": 13460,
+    "malformed": {},
+    "tokens_per_sentence": {
+      "mean": 22.61,
+      "median": 20.0,
+      "p95": 48.0,
+      "max": 100
+    },
+    "entities": 30567,
+    "entities_by_type": {
+      "ORG": 9786,
+      "PER": 10568,
+      "LOC": 10213
+    },
+    "entity_share_by_type": {
+      "ORG": 0.3201,
+      "PER": 0.3457,
+      "LOC": 0.3341
+    },
+    "entity_length_tokens": {
+      "1": 16848,
+      "2": 8885,
+      "3": 2668,
+      "4": 993,
+      "5": 538,
+      "6+": 635
+    },
+    "entities_per_sentence": {
+      "0": 1287,
+      "1": 4756,
+      "2": 3224,
+      "3": 1815,
+      "4": 1013,
+      "5": 528,
+      "6+": 837
+    },
+    "sentences_without_entities_pct": 9.56,
+    "tag_counts": {
+      "B-ORG": 9735,
+      "I-ORG": 11506,
+      "O": 249634,
+      "B-PER": 10549,
+      "I-PER": 9870,
+      "B-LOC": 10209,
+      "I-LOC": 2779
+    },
+    "O_token_pct": 82.04,
+    "invalid_bio_rows": 56,
+    "invalid_bio_tags": 74
+  },
+  "test": {
+    "rows": 867,
+    "malformed": {
+      "empty": 3
+    },
+    "tokens_per_sentence": {
+      "mean": 23.02,
+      "median": 21.0,
+      "p95": 49.0,
+      "max": 93
+    },
+    "entities": 1929,
+    "entities_by_type": {
+      "ORG": 525,
+      "PER": 790,
+      "LOC": 614
+    },
+    "entity_share_by_type": {
+      "ORG": 0.2722,
+      "PER": 0.4095,
+      "LOC": 0.3183
+    },
+    "entity_length_tokens": {
+      "1": 899,
+      "2": 744,
+      "3": 195,
+      "4": 63,
+      "5": 19,
+      "6+": 9
+    },
+    "entities_per_sentence": {
+      "0": 121,
+      "1": 237,
+      "2": 218,
+      "3": 132,
+      "4": 75,
+      "5": 37,
+      "6+": 44
+    },
+    "sentences_without_entities_pct": 14.0,
+    "tag_counts": {
+      "B-ORG": 521,
+      "I-ORG": 512,
+      "O": 16513,
+      "B-PER": 788,
+      "I-PER": 747,
+      "B-LOC": 613,
+      "I-LOC": 199
+    },
+    "O_token_pct": 83.01,
+    "invalid_bio_rows": 7,
+    "invalid_bio_tags": 7
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "tokens_per_sentence": 102.72,
+  "tokens_per_word": 4.46,
+  "max_tokens": 448,
+  "test_sentences": 864,
+  "empty_test_rows": 3,
+  "total_seconds": 556.79,
+  "seconds_per_sentence": 0.6444,
+  "batch_size": 16,
+  "output_tokens_per_sentence": 55.09,
+  "note": "generation time only, excluding model loading",
+  "hardware": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "native_bf16": false,
+    "visible_gpus": 1
+  }
+}

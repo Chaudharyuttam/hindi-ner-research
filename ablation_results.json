@@ -1,0 +1,72 @@
+{
+  "single_variable": "label-quality cleaning on/off; model, size, seed, hyperparameters and evaluation identical",
+  "training_rows": 10000,
+  "cleaned": {
+    "PER": {
+      "precision": 0.8111,
+      "recall": 0.8316,
+      "f1": 0.8213,
+      "tp": 657,
+      "fp": 153,
+      "fn": 133
+    },
+    "ORG": {
+      "precision": 0.6806,
+      "recall": 0.7752,
+      "f1": 0.7248,
+      "tp": 407,
+      "fp": 191,
+      "fn": 118
+    },
+    "LOC": {
+      "precision": 0.7561,
+      "recall": 0.8127,
+      "f1": 0.7834,
+      "tp": 499,
+      "fp": 161,
+      "fn": 115
+    },
+    "overall": {
+      "precision": 0.7558,
+      "recall": 0.8103,
+      "f1": 0.7821,
+      "tp": 1563,
+      "fp": 505,
+      "fn": 366
+    }
+  },
+  "unfiltered": {
+    "PER": {
+      "precision": 0.8289,
+      "recall": 0.8278,
+      "f1": 0.8284,
+      "tp": 654,
+      "fp": 135,
+      "fn": 136
+    },
+    "ORG": {
+      "precision": 0.6611,
+      "recall": 0.7581,
+      "f1": 0.7063,
+      "tp": 398,
+      "fp": 204,
+      "fn": 127
+    },
+    "LOC": {
+      "precision": 0.7836,
+      "recall": 0.8078,
+      "f1": 0.7955,
+      "tp": 496,
+      "fp": 137,
+      "fn": 118
+    },
+    "overall": {
+      "precision": 0.7648,
+      "recall": 0.8025,
+      "f1": 0.7832,
+      "tp": 1548,
+      "fp": 476,
+      "fn": 381
+    }
+  }
+}

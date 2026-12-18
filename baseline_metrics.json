@@ -1,0 +1,183 @@
+{
+  "model": "Qwen/Qwen3-1.7B",
+  "reference": "3-shot",
+  "fewshot_ids": [
+    "train-404950",
+    "train-635879",
+    "train-84858"
+  ],
+  "results": {
+    "0-shot": {
+      "sentences": 867,
+      "metrics": {
+        "PER": {
+          "precision": 0.7199,
+          "recall": 0.257,
+          "f1": 0.3787,
+          "tp": 203,
+          "fp": 79,
+          "fn": 587
+        },
+        "ORG": {
+          "precision": 0.5349,
+          "recall": 0.0876,
+          "f1": 0.1506,
+          "tp": 46,
+          "fp": 40,
+          "fn": 479
+        },
+        "LOC": {
+          "precision": 0.5428,
+          "recall": 0.2687,
+          "f1": 0.3595,
+          "tp": 165,
+          "fp": 139,
+          "fn": 449
+        },
+        "overall": {
+          "precision": 0.6161,
+          "recall": 0.2146,
+          "f1": 0.3183,
+          "tp": 414,
+          "fp": 258,
+          "fn": 1515
+        }
+      },
+      "strict_metrics": {
+        "PER": {
+          "precision": 0.7388,
+          "recall": 0.2506,
+          "f1": 0.3743,
+          "tp": 198,
+          "fp": 70,
+          "fn": 592
+        },
+        "ORG": {
+          "precision": 0.557,
+          "recall": 0.0838,
+          "f1": 0.1457,
+          "tp": 44,
+          "fp": 35,
+          "fn": 481
+        },
+        "LOC": {
+          "precision": 0.5451,
+          "recall": 0.2557,
+          "f1": 0.3481,
+          "tp": 157,
+          "fp": 131,
+          "fn": 457
+        },
+        "overall": {
+          "precision": 0.6283,
+          "recall": 0.2068,
+          "f1": 0.3112,
+          "tp": 399,
+          "fp": 236,
+          "fn": 1530
+        }
+      },
+      "json_validity": {
+        "invalid_outputs": 11,
+        "invalid_pct": 1.27,
+        "problems": {
+          "invalid_json_syntax": 3,
+          "invalid_entity_type": 8
+        }
+      },
+      "predicted_entities": 672,
+      "entities_not_verbatim_in_sentence_pct": 1.04
+    },
+    "3-shot": {
+      "sentences": 867,
+      "metrics": {
+        "PER": {
+          "precision": 0.7352,
+          "recall": 0.6291,
+          "f1": 0.678,
+          "tp": 497,
+          "fp": 179,
+          "fn": 293
+        },
+        "ORG": {
+          "precision": 0.5082,
+          "recall": 0.4724,
+          "f1": 0.4896,
+          "tp": 248,
+          "fp": 240,
+          "fn": 277
+        },
+        "LOC": {
+          "precision": 0.4676,
+          "recall": 0.6238,
+          "f1": 0.5345,
+          "tp": 383,
+          "fp": 436,
+          "fn": 231
+        },
+        "overall": {
+          "precision": 0.5688,
+          "recall": 0.5848,
+          "f1": 0.5767,
+          "tp": 1128,
+          "fp": 855,
+          "fn": 801
+        }
+      },
+      "strict_metrics": {
+        "PER": {
+          "precision": 0.7425,
+          "recall": 0.6241,
+          "f1": 0.6781,
+          "tp": 493,
+          "fp": 171,
+          "fn": 297
+        },
+        "ORG": {
+          "precision": 0.5096,
+          "recall": 0.4552,
+          "f1": 0.4809,
+          "tp": 239,
+          "fp": 230,
+          "fn": 286
+        },
+        "LOC": {
+          "precision": 0.4734,
+          "recall": 0.6091,
+          "f1": 0.5328,
+          "tp": 374,
+          "fp": 416,
+          "fn": 240
+        },
+        "overall": {
+          "precision": 0.5751,
+          "recall": 0.5734,
+          "f1": 0.5742,
+          "tp": 1106,
+          "fp": 817,
+          "fn": 823
+        }
+      },
+      "json_validity": {
+        "invalid_outputs": 28,
+        "invalid_pct": 3.24,
+        "problems": {
+          "invalid_entity_type": 26,
+          "invalid_json_syntax": 2
+        }
+      },
+      "predicted_entities": 1983,
+      "entities_not_verbatim_in_sentence_pct": 0.96
+    }
+  },
+  "hardware": {
+    "python": "3.13.16",
+    "torch": "2.11.0+cu130",
+    "transformers": "5.20.2",
+    "device": "cuda",
+    "gpu": "Tesla T4",
+    "gpu_memory_gb": 14.56,
+    "native_bf16": false,
+    "visible_gpus": 1
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "dataset": "https://huggingface.co/datasets/CU269/naamapadam-hi-ner-json",
+  "model": "https://huggingface.co/CU269/qwen3-1.7b-hindi-ner-lora",
+  "github": "https://github.com/Chaudharyuttam/hindi-ner-research"
+}

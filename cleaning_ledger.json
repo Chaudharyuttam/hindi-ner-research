@@ -1,0 +1,299 @@
+{
+  "initial_rows": 985787,
+  "rules": [
+    {
+      "rule": "malformed",
+      "reason": "Empty, misaligned or unknown-tag rows have no defined target.",
+      "removed": 0,
+      "remaining": 985787,
+      "examples": []
+    },
+    {
+      "rule": "overlap_with_test",
+      "reason": "Any training row whose normalised sentence is in test would leak the evaluation.",
+      "removed": 46,
+      "remaining": 985741,
+      "examples": [
+        {
+          "id": "train-87684",
+          "why": "sentence also in test",
+          "before": "चार राज्यों ( पुड्डुचेरी/B-LOC , तमिलनाडु/B-LOC , गुजरात/B-LOC और आंध्र/B-LOC प्रदेश/I-LOC ) तथा नौ जिलों ( पुड्डुचेरी/B-LOC , श्रीकाकुलम/B-LOC , चंडीगढ़/B-LOC , हिसार/B-LOC , कराईकल/B-LOC , लातूर/B-LOC , नेल्लोर/B-LOC , दक्षिण/B-LOC गोवा/I-LOC , वड़ोदरा/B-LOC ) को राष्ट्रीय/B-ORG स्वच्छ/I-ORG विद्यालय/I-ORG पुरस्कार से अधिक संख्या में पुरस्कृत स्कूलों के लिए मान्यता प्रमाण पत्र दिए जाएंगे ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-99964",
+          "why": "sentence also in test",
+          "before": "इसके सदस्यों में पूर्व प्रधानमंत्री मनमोहन/B-PER सिंह/I-PER भी मौजूद थे .",
+          "after": "row removed"
+        },
+        {
+          "id": "train-115507",
+          "why": "sentence also in test",
+          "before": "उनकी किताबों का प्रकाशन करने वाली ' फेबर/B-ORG एंड/I-ORG फेबर/I-ORG ' ने ट्विटर पर लिखा , ' हम काजुओ/B-PER इशिगुरो/I-PER के नोबेल पुरस्कार जीतने को लेकर बेहद खुश हैं .",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "overlap_with_validation",
+      "reason": "Validation must be unseen for checkpoint selection to mean anything.",
+      "removed": 1797,
+      "remaining": 983944,
+      "examples": [
+        {
+          "id": "train-184",
+          "why": "sentence also in validation",
+          "before": "ब्रिटेन/B-LOC के प्रधानमंत्री के साथ द्विपक्षीय वार्ता की ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-231",
+          "why": "sentence also in validation",
+          "before": "मध्य/B-LOC प्रदेश/I-LOC के मुख्यमंत्री शिवराज/B-PER सिंह/I-PER चौहान/I-PER ने इस घटना पर दुख व्यक्त किया है",
+          "after": "row removed"
+        },
+        {
+          "id": "train-1069",
+          "why": "sentence also in validation",
+          "before": "स्वास्थ्य/B-ORG एवं/I-ORG परिवार/I-ORG कल्याण/I-ORG मंत्रालय/I-ORG की सचिव सुश्री प्रीति/B-PER सूदन/I-PER ने कहा , हम रूटीन टीकाकरण ( आरआई/B-ORG ) कार्यक्रम के लिए माननीय मंत्री के पोलियो कार्यक्रम के जुनून का अनुकरण करने की कोशिश कर रहे हैं ।",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "length",
+      "reason": "Fragments carry no context; very long rows dominate GPU memory. Practical, not a noise claim.",
+      "removed": 24908,
+      "remaining": 959036,
+      "examples": [
+        {
+          "id": "train-15",
+          "why": "67 tokens",
+          "before": "केंद्र/B-ORG और राज्य/B-ORG / केन्द्र/B-ORG शासित प्रदेशों की सरकारों के ठोस , केन्द्रित और सहयोगात्मक प्रयासों के साथ - साथ लाखों फ्रंटलाइन कार्यकर्ताओं की सहायता से होम आइसोलेशन के पर्यवेक्षण , केन्द्र/B-ORG द्वारा सलाह दिए गए देखभाल के मानकों के माध्यम से गंभीर रोगियों के प्रभावी नैदानिक प्रबंधन सहित अनेक उपायों के द्वारा आक्रामक परीक्षण , व्यापक ट्रैकिंग और कुशल उपचार को सफलतापूर्वक लागू करना सुनिश्चित हुआ",
+          "after": "row removed"
+        },
+        {
+          "id": "train-28",
+          "why": "98 tokens",
+          "before": "मानव/B-ORG संसाधन/I-ORG विकास/I-ORG मंत्रालय/I-ORG एक भारत , श्रेष्ठ भारत की भावना के प्रसार तथा युवाओं को मौलिक कर्तव्यों के बारे में जागरूक बनाने के लिए पंजाब/B-LOC केंद्रीय/B-ORG विश्वविद्यालय/I-ORG के/I-ORG ईबीएसबी/I-ORG क्लब/I-ORG ने ए रिमाइंडर ऑन फंडामेंटल ड्यूटीज पर एक लघु वीडियो लॉन्च किया 28विभिन्न राज्यों के 28 छात्रों ने भाग लिया और मौलिक कर्तव्यों का अनुवाद अपने - अपने राज्यों की क्षेत्रीय भाषाओं में किया युवाओं को मौलिक कर्तव्यों के बारे में जागरूक बनाने के लिएपंजाब/B-LOC केंद्रीय/B-ORG विश्वविद्यालय/I-ORG ,/I-ORG बठिंडा/I-ORG ( सीयूपीबी/B-ORG ) ने ए रिमाइंडर ऑन फंडामेंटल ड्यूटीज शीर्षक से एक लघु वीडियो जारी किया है ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-88",
+          "why": "61 tokens",
+          "before": "आदिवासियों के लिए डॉ . जितेन्द्र/B-PER सिंह/I-PER ने कहा कि इसका सर्वश्रेष्ठ उदाहरण पूर्वोत्तर/B-LOC ने पेश किया है , जहां 200 से अधिक जनजातियां हैं , लेकिन जनजातीय समुदाय के अनेक सदस्यों ने अपने अपने क्षेत्रों में उत्कृष्टता हासिल की है और आज अन्य समुदायों और समाज की तथाकथित मुख्य धाराओं के बीच अनुकरणीय व्यक्ति के रूप में उभरे हैं ।",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "conflicting_duplicates",
+      "reason": "The same sentence carries different labels and no version has a majority.",
+      "removed": 37226,
+      "remaining": 921810,
+      "examples": [
+        {
+          "id": "train-11",
+          "why": "copies disagree with no majority",
+          "before": "वाणिज्य और उद्योग मंत्री श्री/B-PER पीयूष/I-PER गोयल/I-PER ने कहा कि यह एक वास्तविक एकल खिड़की प्रणाली होगी और इसके तहत सभी संबंधित राज्य सरकारों और केंद्रीय/B-ORG मंत्रालयों/I-ORG को बोर्ड में लिया जा रहा है ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-36",
+          "why": "copies disagree with no majority",
+          "before": "मार्केटप्लेस ने वास्तविक अर्थों में ' मेक इंन इंडिया ' तथा सरकार की एमएसई खरीद वरीयता नीतियों को कार्यान्वित करते हुए सार्वजनिक खरीद में छोटे स्थानीय विक्रेताओं के प्रवेश को सुगम बनाया है ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-37",
+          "why": "copies disagree with no majority",
+          "before": "पर्यटन से होने वाली विदेशी/B-ORG मुद्रा/I-ORG की कमाई भी बीते 4 वर्षों में 50 प्रतिशत बढ़ गई है",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "duplicates",
+      "reason": "One copy per normalised sentence (the majority labelling), so repeats are not over-weighted.",
+      "removed": 37365,
+      "remaining": 884445,
+      "examples": [
+        {
+          "id": "train-308",
+          "why": "minority labelling of a repeated sentence",
+          "before": "\" \" \" विडंबना है कि यह रीव/B-PER की फ़िल्मों में क्लार्क/B-PER केंट/I-PER के व्यक्तित्व की वुडी एलेन/B-PER से सर्वाधिक समानता है , हालांकि उनका सचेतन मॉडल \" \" ब्रिंगिंग अप बेबी \" \" में कैरी/B-PER ग्रांट/I-PER का किरदार था । \"",
+          "after": "row removed"
+        },
+        {
+          "id": "train-675",
+          "why": "minority labelling of a repeated sentence",
+          "before": "\" उन्होंने कहा , \" \" मैं एक वेब सीरीज करने की कोशिश में हूं , जो इंदिरा/B-PER गांधीजी/I-PER के जीवन पर आधारित है । \"",
+          "after": "row removed"
+        },
+        {
+          "id": "train-1560",
+          "why": "minority labelling of a repeated sentence",
+          "before": "\" इस तरह चैनल/B-LOC द्वीप/I-LOC समूह/I-LOC में लॉयल टोस्ट \" \" ला/B-PER रीने/I-PER , नोट्रे ड्यूक/B-PER \" \" ( \" \" महारानी , हमारी ड्यूक \" \" ) है । \"",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "invalid_bio",
+      "reason": "An I- tag that continues nothing shows the projected span was broken.",
+      "removed": 2946,
+      "remaining": 881499,
+      "examples": [
+        {
+          "id": "train-49",
+          "why": "में [I-ORG at token 6]; में [I-ORG at token 17]",
+          "before": "इस्लामिक/B-ORG स्टेट और अलकायदा/B-ORG ने/I-ORG बांग्लादेश/B-LOC में/I-ORG कुछ/I-ORG हमलों/I-ORG की/I-ORG जिम्मेदारी/I-ORG ली/I-ORG है/I-ORG ,/I-ORG हालांकि/I-ORG सरकार/I-ORG बांग्लादेश/B-LOC में/I-ORG उनकी/I-ORG मौजूदगी/I-ORG से/I-ORG इंकार/I-ORG करती/I-ORG रही है ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-334",
+          "why": "स्थित [I-ORG at token 13]",
+          "before": "पीएम अहमदाबाद/B-LOC स्थित जायडस/B-LOC बॉयोटेक/I-LOC पार्क/I-LOC , पुणे/B-LOC स्थित सीरम/B-ORG इंस्टीट्यूट/I-ORG और/I-ORG हैदराबाद/B-LOC स्थित/I-ORG भारत/I-ORG बॉयोटेक गए .",
+          "after": "row removed"
+        },
+        {
+          "id": "train-483",
+          "why": "तथा [I-ORG at token 24]; सरकार [I-ORG at token 26]",
+          "before": "जितेन्द्र/B-PER सिंह/I-PER और श्री गंगाराम/B-PER अहीर/I-PER ने हमले में मारे गए लोगों के/B-ORG परिजनों/I-ORG और/I-ORG घायल/I-ORG के/I-ORG लिए/I-ORG व्यक्तियों/I-ORG जम्मू/I-ORG -/I-ORG कश्मीर/I-ORG ,/I-ORG गुजरात/B-LOC तथा/I-ORG महाराष्ट्र/B-LOC सरकार/I-ORG और श्रीअमरनाथ/B-ORG श्राइन/I-ORG बोर्ड/I-ORG द्वारा घोषित वित्तीय सहायता के प्रति आभार व्यक्त किया ।",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "boundary_edge",
+      "reason": "A name starting or ending on a postposition or punctuation is a typical alignment error.",
+      "removed": 19356,
+      "remaining": 862143,
+      "examples": [
+        {
+          "id": "train-2",
+          "why": "सिवान के [PER]",
+          "before": "जाने - माने वैज्ञानिक सिवान/B-PER के/I-PER . को भारतीय/B-ORG अंतरिक्ष/I-ORG अनुसंधान/I-ORG संगठन/I-ORG ( इसरो ) का अध्यक्ष नियुक्त किया गया है ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-106",
+          "why": "राष्ट्रीय कृषि सहकारी विपणन परिसंघ लि . [ORG]",
+          "before": "यथोचित नीतिगत उपायों द्वारा और ' राष्ट्रीय/B-ORG सहकारिता/I-ORG विकास/I-ORG सहयोग/I-ORG ( एनसीडीसी/B-ORG ) ' , ' भारतीय राष्ट्रीय/B-ORG कृषि/I-ORG सहकारी/I-ORG विपणन/I-ORG परिसंघ/I-ORG लि/I-ORG ./I-ORG ( नाफेड/B-ORG ) ' और ' भारतीय/B-ORG राष्ट्रीय/I-ORG सहकारी/I-ORG संघ/I-ORG ( एनसीयूआई/B-ORG ) ' के माध्यम से भी सहकारी आंदोलन को सुदृढ करना ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-110",
+          "why": "के गौटिंगेन विश्वविद्यालय [ORG]",
+          "before": "उसके बाद वह 1904 में जर्मनी/B-LOC में गोइन्टिंगेन/B-ORG विश्वविद्यालय/I-ORG में शामिल हो गए और जर्मनी/B-LOC के/B-ORG गौटिंगेन/I-ORG विश्वविद्यालय/I-ORG से पीएचडी उपाधि प्राप्त की ।",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "missing_entity",
+      "reason": "A surface form labelled almost always elsewhere is unlabelled here.",
+      "removed": 20106,
+      "remaining": 842037,
+      "examples": [
+        {
+          "id": "train-1",
+          "why": "सूरत",
+          "before": "मध्य/B-ORG रेलवे/I-ORG एवं/I-ORG पश्चिम/I-ORG रेलवे/I-ORG के अधिकारियों के अनुसार मनमाड - मुंबई/B-ORG एक्सप्रेस/I-ORG , गुजरात/B-ORG एक्सप्रेस/I-ORG , सौराष्ट्र/B-ORG एक्सप्रेस/I-ORG , बांद्रा/B-LOC टर्मिनस/B-LOC सूरत इंटरसिटी एक्सप्रेस और मुंबई/B-ORG सेंट्रल/I-ORG - अहमदाबाद/B-ORG शताब्दी/I-ORG एक्सप्रेस/I-ORG जैसी कुछ इंटरसिटी ट्रेनों को रद्द कर दिया गया है ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-102",
+          "why": "बांग्लादेश",
+          "before": "उन्होंने यह भी कहा कि चीन/B-LOC के साथ बांग्लादेश के द्विपक्षीय समझौते से भारत/B-LOC को भी आर्थिक लाभ होगा ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-182",
+          "why": "पंजाब",
+          "before": "पंजाब के कैबिनेट मंत्री व डेरा बाबा नानक के विधायक सुखजिंदर/B-PER सिंह/I-PER रंधावा/I-PER ने पत्थर पर लिखे पूर्व मुख्यमंत्री प्रकाश/B-PER सिंह/I-PER बादल/I-PER , शिरोमणि/B-ORG अकाली दल के अध्यक्ष सुखबीर/B-PER सिंह/I-PER बादल/I-PER और केंद्रीय मंत्री हरसिमरत/B-PER बादल/I-PER के नाम को लेकर तगड़ी आपत्ति जताई थी ।",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "partial_entity",
+      "reason": "Such a surface form is only partly covered by the label here.",
+      "removed": 6004,
+      "remaining": 836033,
+      "examples": [
+        {
+          "id": "train-12",
+          "why": "अरविंद केजरीवाल",
+          "before": "अरविंद केजरीवाल/B-PER ने ट्वीट/B-ORG किया , \" हम मोदी/B-PER सरकार द्वारा आईटी/B-ORG ( आयकर/B-ORG विभाग/I-ORG ) जैसी एजेंसियों का इस्तेमाल कर योगेंद्र/B-PER यादव के परिवार को परेशान किए जाने की कड़ी निंदा करते हैं ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-397",
+          "why": "कोटक महिंद्रा बैंक",
+          "before": "नए खातों में सभी ग्राहकों को निशुल्क डिजिटल सेवाएं उपलब्ध होंगी और खाता खोलने के लिए आधार कार्ड आधारित ओटीपी/B-ORG का इस्तेमाल करने वाला कोटक/B-ORG महिंद्रा बैंक देश का पहला बैंक होगा ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-561",
+          "why": "निर्मला सीतारमण",
+          "before": "शिक्षा के साथ कौशल विकास को रखकर , माननीय वित्त मंत्री श्रीमती/B-PER निर्मला सीतारमण/B-PER ने स्किल/B-ORG इंडिया/I-ORG मिशन/I-ORG और देश के समग्र कौशल प्रणाली को गति प्रदान की है ।",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "false_positive",
+      "reason": "A surface form almost never labelled elsewhere is labelled here.",
+      "removed": 31299,
+      "remaining": 804734,
+      "examples": [
+        {
+          "id": "train-25",
+          "why": "राजधानी [LOC]",
+          "before": "भाजपा/B-ORG ने कहा कि दिल्ली/B-LOC सरकार राजधानी/B-LOC में वायु प्रदूषण को नियंत्रित करने में विफल रही है",
+          "after": "row removed"
+        },
+        {
+          "id": "train-72",
+          "why": "मेक इन [ORG]",
+          "before": "यह व्यापक राष्ट्रीय उद्देश्यों को पूरा करने , आत्म निर्भरता को बढ़ावा देने और रक्षा क्षेत्र को सरकार की मेक/B-ORG इन/I-ORG इंडिया पहल के साथ जोड़ने की दिशा में एक महत्वपूर्ण कदम होगा ।",
+          "after": "row removed"
+        },
+        {
+          "id": "train-98",
+          "why": "वहीं [LOC]",
+          "before": "वहीं/B-LOC , दिल्ली/B-LOC हिंसा के बारे में ईरान के विदेश मंत्री जवाद/B-PER जरीफ/I-PER द्वारा की गई टिप्पणी पर कड़ा विरोध जताते हुए भारत/B-LOC ने मंगलवार को ईरान के राजदूत अली/B-PER चेगेनी/I-PER को तलब किया",
+          "after": "row removed"
+        }
+      ]
+    },
+    {
+      "rule": "type_inconsistent",
+      "reason": "The type contradicts a near-unanimous corpus-wide type.",
+      "removed": 5846,
+      "remaining": 798888,
+      "examples": [
+        {
+          "id": "train-309",
+          "why": "गांधी [LOC, usually PER]",
+          "before": "भारत/B-LOC के राष्ट्रपति गांधी/B-LOC शांति पुरस्कार 2013 प्रदान करेंगे , राष्ट्रपति/B-PER भवन : 14.07.2014",
+          "after": "row removed"
+        },
+        {
+          "id": "train-340",
+          "why": "यीशु [LOC, usually PER]",
+          "before": "आइए यीशु/B-LOC की तरह हम भी बिना कोई मौका गँवाए सुसमाचार सुनाते रहें । - यूहन्ना/B-PER 2:23.3:1 - 22.4:1 - 42 . मरकुस/B-PER 1:14 .",
+          "after": "row removed"
+        },
+        {
+          "id": "train-413",
+          "why": "नैनीताल [ORG, usually LOC]",
+          "before": "डीएसटी/B-ORG के आर्यभट्ट/B-ORG रिसर्च/I-ORG इंस्टीट्यूट/I-ORG ऑफ/I-ORG ऑब्जर्वेशनल/I-ORG साइंसेज/I-ORG ( एआरआईईएस/B-ORG ) , नैनीताल/B-ORG , भारतीय/B-ORG खगोल/I-ORG -/I-ORG भौतिकी/I-ORG संस्थान/I-ORG ( आईआईए/B-ORG ) , बंगलुरू/B-LOC और विज्ञान/B-ORG प्रसार/I-ORG जैसे विभिन्न स्वायत्त संस्थानों ने विभिन्न स्थानों से ग्रहण के चित्र खींचे और जूम/B-ORG , यूट्यूब/B-ORG तथा फेसबुक/B-ORG के माध्यम से लाइव स्ट्रीमिंग का आयोजन किया गया ।",
+          "after": "row removed"
+        }
+      ]
+    }
+  ],
+  "final_rows": 798888
+}

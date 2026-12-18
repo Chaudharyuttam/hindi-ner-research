@@ -1,0 +1,8 @@
+work/
+__pycache__/
+.pytest_cache/
+.ipynb_checkpoints/
+*.safetensors
+*.pt
+.env
+venv/
